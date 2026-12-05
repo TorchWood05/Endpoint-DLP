@@ -1,0 +1,64 @@
+[agent]
+name = "Argus"
+id = "ARGUS-001"
+version = "1.0.0"
+
+[runtime]
+thread_count = 4
+worker_queue_size = 1000
+
+[storage]
+policy_dir = "/var/lib/argus/policy"
+data_dir = "/var/lib/argus"
+logs_dir = "/var/log/argus"
+runtime_dir = "/run/argus"
+config_dir = "/etc/argus"
+
+[database]
+enabled = true
+path = "/var/lib/argus/argus.db"
+
+[manager]
+server = "192.168.1.100"
+port = 9501
+heartbeat_interval = 60
+reconnect_interval = 30
+connection_timeout = 15
+max_reconnect_attempts = 5
+
+[logging]
+enabled = true
+level = "info"
+retention_days = 30
+max_size_mb = 50
+
+[events]
+batch_interval = 10
+batch_size_mb = 1
+
+[modules]
+filesystem = true
+usb = true
+process = true
+network = true
+
+[enforcement]
+default_action = "block"
+
+[filesystem]
+scan_interval = 3600
+
+monitored_paths = [
+"/home",
+"/opt"
+]
+
+excluded_paths = [
+"/proc",
+"/sys",
+"/run"
+]
+
+[security]
+tls_enabled = true
+verify_server_certificate = true

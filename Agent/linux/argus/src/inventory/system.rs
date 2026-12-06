@@ -181,7 +181,10 @@ impl SystemInfo {
             disk: diskinfo,
         };
 
-        info!("\n========== SYSTEM INFORMATION ==========\n{:#?}\n=========================================", info);
+        info!(
+            "\n========== SYSTEM INFORMATION ==========\n{:#?}\n=========================================",
+            info
+        );
 
         Ok(info)
     }

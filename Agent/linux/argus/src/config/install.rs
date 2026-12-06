@@ -1,10 +1,6 @@
 #![allow(dead_code)]
 
-use std::path::Path;
 use std::fs;
- 
+use std::path::Path;
 
-pub fn config_installer () {
-    
-}
-
+pub fn config_installer() {}
